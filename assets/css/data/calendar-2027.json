@@ -1,0 +1,78 @@
+{
+  "university": "جامعة جدة",
+  "version": "2027.1",
+  "lastUpdated": "2026-12-21",
+  "sourceLabel": "التقويم الأكاديمي الرسمي لجامعة جدة - 1448هـ",
+  "events": [
+    {
+      "id": "term1-end-1448",
+      "title": "نهاية الفصل الدراسي الأول",
+      "startDate": "2027-01-07",
+      "endDate": "2027-01-07",
+      "hijri": "1448/07/29",
+      "category": "exams",
+      "status": "official",
+      "notes": "ختام الفصل الدراسي الأول"
+    },
+    {
+      "id": "term2-start-1448",
+      "title": "بداية الفصل الدراسي الثاني",
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "hijri": "1448/08/09",
+      "category": "study",
+      "status": "official",
+      "notes": "بداية المحاضرات للانتظام"
+    },
+    {
+      "id": "founding-day-1448",
+      "title": "إجازة يوم التأسيس",
+      "startDate": "2027-02-21",
+      "endDate": "2027-02-22",
+      "hijri": "1448/09/14 - 1448/09/15",
+      "category": "holiday",
+      "status": "official",
+      "notes": "إجازة رسمية"
+    },
+    {
+      "id": "eid-fitr-1448",
+      "title": "إجازة عيد الفطر",
+      "startDate": "2027-02-25",
+      "endDate": "2027-03-14",
+      "hijri": "1448/09/18 - 1448/10/06",
+      "category": "holiday",
+      "status": "official",
+      "notes": "العودة للدراسة يوم الأحد 14 مارس"
+    },
+    {
+      "id": "eid-adha-1448",
+      "title": "إجازة عيد الأضحى",
+      "startDate": "2027-05-06",
+      "endDate": "2027-05-23",
+      "hijri": "1448/11/29 - 1448/12/17",
+      "category": "holiday",
+      "status": "official",
+      "notes": "إجازة عيد الأضحى المبارك"
+    },
+    {
+      "id": "term2-end-1448",
+      "title": "نهاية الفصل الدراسي الثاني",
+      "startDate": "2027-06-17",
+      "endDate": "2027-06-17",
+      "hijri": "1449/01/12",
+      "category": "exams",
+      "status": "official",
+      "notes": "نهاية العام الدراسي 1448هـ"
+    },
+    {
+      "id": "summer-term-1449",
+      "title": "الفصل الصيفي",
+      "startDate": "2027-06-20",
+      "endDate": "2027-08-12",
+      "hijri": "1449/01/15 - 1449/03/10",
+      "category": "study",
+      "status": "official",
+      "notes": "فترة الفصل الصيفي"
+    }
+  ]
+}
