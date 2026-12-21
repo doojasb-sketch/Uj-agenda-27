@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أجندة جامعة جدة 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <h1>أجندة جامعة جدة 2027</h1>
+        <p id="source-label">جاري تحميل بيانات التقويم...</p>
+      </div>
+      <div class="version-badge" id="version-badge">الإصدار: --</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filters" role="group" aria-label="تصفية الأحداث">
+      <button class="filter-btn active" data-category="all">الكل</button>
+      <button class="filter-btn" data-category="study">دراسة</button>
+      <button class="filter-btn" data-category="holiday">إجازات</button>
+      <button class="filter-btn" data-category="exams">اختبارات / نهاية فصل</button>
+    </div>
+
+    <section class="events-grid" id="events-grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const categoryNames = {
+      study: "دراسة",
+      holiday: "إجازة",
+      exams: "نهاية فصل / اختبارات"
+    };
+
+    let allEvents = [];
+
+    function renderEvents(filter = "all") {
+      const grid = document.getElementById("events-grid");
+      const filtered = filter === "all"
+        ? allEvents
+        : allEvents.filter(e => e.category === filter);
+
+      grid.innerHTML = filtered.map(event => `
+        <article class="event-card">
+          <div class="event-meta">
+            <span class="tag ${event.category}">${categoryNames[event.category] || event.category}</span>
+            <span class="status-official">${event.status === "official" ? "رسمي" : "قيد الاعتماد"}</span>
+          </div>
+          <h2 class="event-title">${event.title}</h2>
+          <p class="event-dates">
+            <strong>ميلادي:</strong> ${event.startDate}${event.endDate !== event.startDate ? " إلى " + event.endDate : ""}
+            <br />
+            <strong>هجري:</strong> ${event.hijri}
+          </p>
+          <p class="event-notes">${event.notes || ""}</p>
+        </article>
+      `).join("");
+    }
+
+    async function loadCalendar() {
+      try {
+        const res = await fetch("./data/calendar-2027.json");
+        const data = await res.json();
+        allEvents = data.events;
+        document.getElementById("source-label").textContent = data.sourceLabel;
+        document.getElementById("version-badge").textContent = `إصدار ${data.version} • تحديث ${data.lastUpdated}`;
+        renderEvents("all");
+      } catch (err) {
+        document.getElementById("events-grid").innerHTML =
+          "<p>تعذّر قراءة ملف البيانات. تأكدي من تشغيل الصفحة عبر Live Server في VS Code وليس بفتح الملف مباشرة.</p>";
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderEvents(btn.dataset.category);
+      });
+    });
+
+    loadCalendar();
+  </script>
+</body>
+</html>
